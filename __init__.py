@@ -28,6 +28,11 @@ bl_info = {
 # PROPERTY DEFINITIONS
 
 
+# Options of the path settings. They accept paths that are relative to the .blend file ("//").
+# Blender 4.5 and later draw such a path in red if the property does not declare this
+PATH_OPTIONS = {'PATH_SUPPORTS_BLEND_RELATIVE'} if bpy.app.version >= (4, 5, 0) else set()
+
+
 class SrcEngCollProperties(bpy.types.PropertyGroup):
     Dissolve: bpy.props.BoolProperty(
         name="Dissolve",
@@ -103,6 +108,7 @@ class SrcEngCollProperties(bpy.types.PropertyGroup):
         default="find"
         )
     QC_Folder: bpy.props.StringProperty(
+        options=PATH_OPTIONS,
         name="QC Folder",
         subtype="DIR_PATH",
         description="Full path of the folder in which to save the generated QCs",
@@ -128,6 +134,7 @@ class SrcEngCollProperties(bpy.types.PropertyGroup):
         maxlen=40
         )
     VMF_File: bpy.props.StringProperty(
+        options=PATH_OPTIONS,
         name="VMF File",
         subtype="FILE_PATH",
         description="Path of the VMF map file, created in Hammer or some other mapping tool' ",
@@ -140,6 +147,7 @@ class SrcEngCollProperties(bpy.types.PropertyGroup):
         default=False
         )
     VMF_Export_Dir: bpy.props.StringProperty(
+        options=PATH_OPTIONS,
         name="Export to",
         subtype='DIR_PATH',
         description="Folder where exported hulls will be saved as Hammer brush .VMF files",
@@ -231,6 +239,7 @@ class SrcEngCollProperties(bpy.types.PropertyGroup):
         default=True
         )
     Unreal_Export_Dir: bpy.props.StringProperty(
+        options=PATH_OPTIONS,
         name="FBX Folder",
         subtype="DIR_PATH",
         description="Folder where 'Export FBX for Unreal' saves its files. One FBX file is saved per mesh, holding the mesh and its UCX collision objects",
